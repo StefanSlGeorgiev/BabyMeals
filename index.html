@@ -1,516 +1,524 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Малка Трапеза · Baby Table — 11mo, egg-free, seasonal (BG)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Детско меню</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap">
 <style>
-  :root{
-    --bg: #f2f6ee;
-    --card: #fffdf8;
-    --ink: #1f3a2e;
-    --ink-soft: #3f5a4c;
-    --apricot: #e2924b;
-    --apricot-dark: #c97634;
-    --plum: #6b4266;
-    --line: #dde5d4;
-    --ok: #4c7a54;
-    --warn: #b5482a;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Nunito Sans', sans-serif;
-    line-height:1.5;
-    padding-bottom:80px;
-  }
-  h1,h2,h3,.display{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    color:var(--ink);
-    margin:0;
-  }
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
-
-  /* HEADER */
-  header{
-    background:linear-gradient(180deg, #26432f 0%, #1f3a2e 100%);
-    color:#f2f6ee;
-    padding:28px 0 100px 0;
-    position:relative;
-    overflow:hidden;
-  }
-  header .wrap{position:relative;z-index:2;}
-  .eyebrow{
-    text-transform:uppercase;
-    letter-spacing:.14em;
-    font-size:12px;
-    font-weight:800;
-    color:#c7dcc0;
-  }
-  header h1{font-size:clamp(28px,4vw,42px);color:#fff;margin-top:6px;}
-  header p.sub{color:#cfe0c9;max-width:560px;margin-top:10px;font-size:15px;}
-  .caution{
-    margin-top:20px;
-    background:rgba(226,146,75,.14);
-    border:1px solid rgba(226,146,75,.45);
-    border-radius:10px;
-    padding:12px 16px;
-    font-size:13.5px;
-    color:#ffe9d2;
-    max-width:640px;
-  }
-  .caution b{color:#ffd9ae;}
-
-  /* SEASON WHEEL */
-  .wheel-panel{
-    position:absolute;
-    right:20px;
-    top:20px;
-    width:190px;
-    height:190px;
-  }
-  @media (max-width:820px){ .wheel-panel{display:none;} }
-
-  nav.tabs{
-    max-width:1080px;
-    margin:-56px auto 0 auto;
-    padding:0 20px;
-    display:flex;
-    gap:10px;
-    position:relative;
-    z-index:3;
-  }
-  .tab-btn{
-    flex:1;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px 14px 0 0;
-    padding:16px 18px;
-    font-family:'Fraunces',serif;
-    font-size:17px;
-    font-weight:600;
-    color:var(--ink-soft);
-    cursor:pointer;
-    box-shadow:0 6px 18px rgba(31,58,46,.12);
-    transition:.15s;
-  }
-  .tab-btn.active{color:var(--ink);background:#fff;box-shadow:0 8px 22px rgba(31,58,46,.18);}
-  .tab-btn span{display:block;font-family:'Nunito Sans',sans-serif;font-weight:600;font-size:12px;color:var(--apricot-dark);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
-
-  main{background:#fff;border-radius:0 0 16px 16px;box-shadow:0 10px 30px rgba(31,58,46,.10);}
-  .panel{max-width:1080px;margin:0 auto;padding:28px 20px 40px 20px;}
-
-  /* SEASONAL TAB */
-  .month-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px 0;}
-  .month-chip{
-    border:1px solid var(--line);
-    background:#fbfaf5;
-    padding:7px 13px;
-    border-radius:999px;
-    font-size:13px;
-    font-weight:700;
-    color:var(--ink-soft);
-    cursor:pointer;
-  }
-  .month-chip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
-  .produce-line{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px;}
-  .produce-line b{color:var(--plum);}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:14px;}
-  .card{
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:16px 16px 14px 16px;
-    background:var(--card);
-    display:flex;flex-direction:column;gap:8px;
-  }
-  .card h3{font-size:18px;}
-  .tagrow{display:flex;flex-wrap:wrap;gap:6px;}
-  .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px;}
-  .tag.texture{background:#eef3e6;color:var(--ok);}
-  .tag.season{background:#f4e6ee;color:var(--plum);}
-  .card .ing{font-size:13.5px;color:var(--ink-soft);}
-  .card .ing b{color:var(--ink);}
-  .card details{font-size:13.5px;color:var(--ink-soft);}
-  .card summary{cursor:pointer;font-weight:700;color:var(--apricot-dark);margin-top:2px;}
-  .missing{color:var(--warn);font-weight:700;}
-  .full-match{color:var(--ok);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;}
-
-  /* FRIDGE TAB */
-  .fridge-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:16px;}
-  .fg h4{font-family:'Fraunces',serif;font-size:14px;color:var(--plum);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;}
-  .chip-check{
-    display:inline-flex;align-items:center;gap:6px;
-    border:1px solid var(--line);border-radius:999px;
-    padding:6px 12px;margin:0 6px 6px 0;font-size:13px;cursor:pointer;background:#fbfaf5;
-  }
-  .chip-check.on{background:var(--ok);border-color:var(--ok);color:#fff;}
-  .fridge-results{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px;}
-  .empty-note{color:var(--ink-soft);font-size:14px;font-style:italic;}
-
-  footer{max-width:1080px;margin:24px auto;padding:0 20px;color:var(--ink-soft);font-size:12.5px;}
+/* VOICE everyday, warm, a family kitchen
+   IDEA the menu card on the fridge door: the day as a list with big hanging times
+   PICTURE the day's menu itself, then the nutrient meter strip under it
+   COLOUR white ground, carrot orange field on top, leaf green = met, beet = low, wheat for carbs
+   TYPE Rubik for headings and times + Nunito for text (both Cyrillic)
+   LAYOUT orange band with age/season/view; menu left, pantry right (sticky); phone: band, menu, balance, pantry */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1f1a16,#f3ede7);--mute:light-dark(#6b625a,#b3a89d);
+--line:light-dark(#ece4dc,#2f2822);--panel:light-dark(#fbf7f3,#1d1814);
+--top:light-dark(#ff8a3d,#7d3410);--topink:light-dark(#23140a,#fff1e6);
+--or:light-dark(#d9530b,#ff9a5c);--orsoft:light-dark(#feeadc,#3a2416);--ork:light-dark(#9a3b07,#ffb487);
+--gr:light-dark(#2b8552,#5cc08a);--grsoft:light-dark(#e2f3e9,#17301f);
+--bt:light-dark(#a4245a,#e86a9e);--btsoft:light-dark(#f8e1eb,#3a1826);
+--wh:light-dark(#e5ad25,#d9a43a);--mt:light-dark(#7b3424,#d0806c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding:clamp(22px,3.2vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--top);color:var(--topink)}
+.top h1{font-size:clamp(34px,5vw,50px);letter-spacing:-.02em}
+.top p{margin:8px 0 0;font-size:17px;max-width:62ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:22px;align-items:flex-end}
+.ctrl>div:first-child{flex:1 1 300px}
+.lab{display:block;font-size:14px;font-weight:800;margin-bottom:4px}
+.age{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.age b{font:700 28px/1.1 Rubik,sans-serif;white-space:nowrap}
+.age span{font-size:15px;font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:var(--topink);cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--topink) 45%,transparent);background:transparent;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--topink);color:var(--top);border-color:var(--topink)}
+.seg small{font-weight:600;opacity:.8}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--topink)}
+.btn.solid{background:var(--topink);color:var(--top);border-color:var(--topink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:36px;align-items:start}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:6px}
+.head h2{font-size:clamp(26px,3vw,32px)}
+.muted{color:var(--mute);font-size:14px;margin:0}
+.meal{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.time{font:700 32px/1 Rubik,sans-serif;color:var(--or);font-variant-numeric:tabular-nums}
+.slot{font-size:14px;font-weight:800;color:var(--mute);margin-top:6px}
+.mt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.meal h3{font-size:22px;margin-top:2px}
+.swap{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:14px;cursor:pointer;color:var(--ork)}
+.swap:hover{border-color:var(--or)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.tag{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--grsoft);color:var(--gr)}
+.tag.hl{background:var(--orsoft);color:var(--ork)}
+.tag.miss{background:var(--btsoft);color:var(--bt)}
+.ing{list-style:none;padding:0;margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.ing b{white-space:nowrap;font-weight:800}
+.ing .no{color:var(--bt)}
+.steps{margin:6px 0;max-width:70ch}
+.tip{font-size:14px;color:var(--mute);margin:4px 0 0;max-width:70ch}
+.nut{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.nut span{white-space:nowrap}
+.nut b{color:var(--ink)}
+.empty h3{color:var(--mute)}
+.bal{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px);margin-top:20px}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:flex-end}
+.bal h2{font-size:24px}
+.kc{display:flex;align-items:center;gap:10px}
+.kc b{font:700 clamp(36px,5vw,46px)/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.kc span{font-size:14px;line-height:1.3;color:var(--mute)}
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:16px 0 8px;background:var(--line)}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.legend small{color:var(--mute)}
+.rows{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:9px 14px;align-items:center;margin-top:18px;font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .4s}
+.bar .lo{background:var(--bt)}.bar .mid{background:var(--or)}.bar .ok{background:var(--gr)}
+.val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-size:14px;color:var(--mute)}
+.val b{color:var(--ink)}
+.notes{margin:18px 0 0;padding-left:20px;font-size:15px}
+.notes li{margin:4px 0}
+.tips{margin-top:28px}
+.tips h2,.shop h2{font-size:22px;margin-bottom:8px}
+.tips ul{margin:0;padding-left:20px;columns:2 300px;column-gap:32px}
+.tips li{margin:0 0 8px;break-inside:avoid}
+.week{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0 8px}
+.day{display:flex;flex-direction:column;gap:6px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);cursor:pointer}
+.day[aria-pressed=true]{border-color:var(--or);background:var(--orsoft)}
+.day h3{font-size:17px}
+.day ol{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.35}
+.day li{margin:3px 0}
+.day li span{color:var(--mute);font-variant-numeric:tabular-nums}
+.dk{font-size:13px;font-weight:800;color:var(--mute);margin-top:auto}
+.wstat{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;margin-top:6px}
+.wstat b{font:700 22px Rubik,sans-serif}
+.wstat small{color:var(--mute)}
+.dayh{margin-top:26px;font-size:26px}
+.shop{margin-top:26px}
+.shop .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:4px 28px}
+.shop h3{font-size:15px;margin:12px 0 4px;color:var(--mute)}
+.shop ul{list-style:none;margin:0;padding:0;font-size:15px}
+.shop li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted var(--line)}
+.shop li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.shop li.no span{color:var(--bt);font-weight:800}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+aside h2{font-size:22px}
+aside>h3{font-size:16px;margin:20px 0 8px}
+.qa{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.qa button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:800;font-size:14px;cursor:pointer}
+.qa button:hover{border-color:var(--or)}
+#q{width:100%;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.grp h3{font-size:14px;color:var(--mute);margin:16px 0 6px}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.items label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;background:var(--bg);user-select:none}
+.items input{position:absolute;opacity:0;width:1px;height:1px}
+.items label:has(input:checked){background:var(--orsoft);border-color:var(--or);font-weight:700}
+.items label:has(input:focus-visible){outline:3px solid var(--or);outline-offset:2px}
+.items label.ins::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.items.x label:has(input:checked){background:var(--btsoft);border-color:var(--bt)}
+.opt{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;flex-wrap:wrap}
+.opt input[type=checkbox]{width:22px;height:22px;accent-color:var(--or)}
+.opt input[type=number]{width:90px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.foot p{margin:0 0 8px;max-width:90ch}
+.foot a{color:var(--ork)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none}}
+@media(max-width:600px){.meal{grid-template-columns:minmax(0,1fr);gap:6px}.when{display:flex;align-items:baseline;gap:10px}.time{font-size:24px}.slot{margin:0}.rows{grid-template-columns:minmax(0,1fr) max-content}.rows .bar{grid-column:1/-1;margin-top:-4px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wheel-panel" id="wheelPanel"></div>
-  <div class="wrap">
-    <div class="eyebrow">Малка Трапеза · Baby Table</div>
-    <h1>Egg-free meals for an 11-month-old, built around Bulgaria's growing season.</h1>
-    <p class="sub">Ready-made ideas for what's fresh right now, or tell the app what's already in your fridge and it will draft a meal from that.</p>
-    <div class="caution">
-      <b>Before you rely on this:</b> egg is strictly excluded throughout the app, and all recipes use age-appropriate soft/mashed or safe finger-food textures. It doesn't account for post-neuroblastoma-surgery specifics — calorie/protein targets, food-safety precautions if immune status is still recovering, or reintroducing textures after a hospital stay. Run the plan past your child's oncology dietitian or paediatrician, especially in the first months after surgery.
-    </div>
+<header class="band top"><div class="wrap">
+  <h1>Детско меню</h1>
+  <p>Разнообразни предложения според възрастта, сезона и продуктите вкъщи – с порции и хранителни вещества за деня.</p>
+  <div class="ctrl">
+    <div><label class="lab" for="age">Възраст на детето</label>
+      <div class="age"><b id="ageTxt">1 г. и 3 мес.</b><span id="grpTxt"></span></div>
+      <input id="age" type="range" min="15" max="120" step="1" value="15"></div>
+    <div><span class="lab">Сезон</span><div class="seg" id="sea"></div></div>
+    <div><span class="lab">Изглед</span><div class="seg" id="mode"><button data-m="day">Ден</button><button data-m="week">Седмица</button></div></div>
   </div>
-</header>
+  <div class="acts"><button class="btn solid" id="gen">↻ Ново меню</button><a class="btn" href="#pantry">Какво има вкъщи · <span id="pc">0</span></a></div>
+</div></header>
 
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="seasonal" onclick="switchTab('seasonal')">🌱 Seasonal picks<span>What's fresh this month</span></button>
-  <button class="tab-btn" data-tab="fridge" onclick="switchTab('fridge')">🧺 Build from my fridge<span>Pick what you have</span></button>
-</nav>
+<main class="band"><div class="wrap layout">
+  <section id="out" aria-live="polite"></section>
+  <aside id="pantry">
+    <h2>Какво има вкъщи</h2>
+    <p class="muted">Менюто се подрежда от отбелязаните продукти. Зелена точка – сезонно сега. Зехтин/олио и вода се приемат за налични.</p>
+    <div class="qa"><button id="selSea">+ сезонните</button><button id="selAll">Всичко</button><button id="selNone">Изчисти</button></div>
+    <input id="q" type="search" placeholder="Търси продукт…" aria-label="Търси продукт">
+    <div id="groups"></div>
+    <h3>Без</h3>
+    <div class="items x" id="excl"></div>
+    <label class="opt"><input type="checkbox" id="miss"> Предлагай и ястия с 1 липсваща съставка</label>
+    <label class="opt" for="milk">Прясно мляко за пиене <input id="milk" type="number" min="0" max="800" step="50"> мл/ден</label>
+  </aside>
+</div></main>
 
-<main>
-  <div class="panel" id="seasonalPanel">
-    <div class="month-row" id="monthRow"></div>
-    <div class="produce-line" id="produceLine"></div>
-    <div class="grid" id="seasonalGrid"></div>
-  </div>
+<footer class="band foot"><div class="wrap">
+  <p>Норми: EFSA, Dietary Reference Values (2017, обобщение) и EPA+DHA (2010); лимити за сол: NHS/SACN – 2 г сол до 3 г., 3 г за 4–6 г., 5 г за 7–10 г. Съставът на продуктите е ориентировъчен (USDA FoodData Central) и се изчислява за сурово тегло, без добавена сол.</p>
+  <p>Страницата е помощник за идеи, не медицински съвет. При алергии, проблеми с наддаването, недоносеност или специален режим следвайте указанията на педиатъра.</p>
+</div></footer>
 
-  <div class="panel" id="fridgePanel" style="display:none;">
-    <p style="color:var(--ink-soft);font-size:14.5px;">Tick everything you currently have at home. The app will show full matches first, then close matches with what's missing.</p>
-    <div class="fridge-groups" id="fridgeGroups"></div>
-    <div class="fridge-results" id="fridgeResults">
-      <p class="empty-note">Select a few ingredients above to see matching meals.</p>
-    </div>
-  </div>
-</main>
+<script id="logic">
+const NK=['kcal','p','f','c','fib','fe','ca','zn','vc','va','vd','b12','fol','om3','na'];
+const CAT={veg:'Зеленчуци',fru:'Плодове',gra:'Зърнени и хляб',pro:'Месо и риба',leg:'Бобови',dai:'Мляко, сирена и яйца',nut:'Ядки и семена'};
+const SEA={w:'Зима',p:'Пролет',s:'Лято',a:'Есен'};
+function autoSeason(d=new Date()){const m=d.getMonth();return m<2||m==11?'w':m<5?'p':m<8?'s':'a'}
+/* id, име, група, сезони (w p s a, * = целогодишно), алерген (d мляко, e яйца, g глутен, f риба, m месо, n ядки), тип белтък, замразено/консерва целогодишно,
+   на 100 г: ккал, белт., мазн., въгл., фибри г, Fe мг, Ca мг, Zn мг, вит.C мг, вит.A µg, вит.D µg, B12 µg, фолат µg, EPA+DHA мг, Na мг */
+const ING={};
+[['water','вода','','*','','',0,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+['oil','зехтин/олио','','*','','',0,[884,0,100,0,0,.6,1,0,0,0,0,0,0,0,2]],
+['butter','краве масло','dai','*','d','',0,[717,.9,81,.1,0,0,24,.1,0,684,1.5,.2,3,0,11]],
+['milk','прясно мляко','dai','*','d','',0,[61,3.2,3.3,4.8,0,.03,113,.4,0,46,.1,.45,5,0,43]],
+['yogurt','кисело мляко','dai','*','d','',0,[63,3.5,3.4,4.7,0,.05,121,.6,.5,27,.1,.37,7,0,46]],
+['izvara','извара','dai','*','d','',0,[98,11,4.3,3.4,0,.1,83,.4,0,37,.1,.4,12,0,40]],
+['sirene','бяло сирене','dai','*','d','',0,[264,14.2,21.3,3.9,0,.65,493,2.9,0,125,.4,1.7,32,0,1100]],
+['kashkaval','кашкавал','dai','*','d','',0,[360,25,28,1.5,0,.3,720,3.5,0,260,.5,1.2,15,0,650]],
+['egg','яйца','dai','*','e','egg',0,[143,12.6,9.5,.7,0,1.75,56,1.3,0,160,2,.9,47,50,142]],
+['chickenbreast','пилешко филе','pro','*','m','bird',0,[120,22.5,2.6,0,0,.4,5,.7,0,9,.1,.2,4,20,45]],
+['chickenthigh','пилешки бутчета','pro','*','m','bird',0,[121,19.7,4.1,0,0,.8,8,1.6,0,15,.1,.6,7,20,95]],
+['turkey','пуешко','pro','*','m','bird',0,[120,21,4,0,0,.9,10,1.8,0,5,.2,.6,7,20,60]],
+['beef','телешка кайма','pro','*','m','red',0,[176,20,10,0,0,2.2,12,4.8,0,0,.1,2.1,7,20,66]],
+['pork','свинско филе','pro','*','m','red',0,[143,21,5.4,0,0,.9,6,1.9,.6,2,.5,.5,1,0,50]],
+['salmon','сьомга','pro','*','f','fish',0,[208,20,13,0,0,.3,9,.4,0,58,11,3.2,26,2000,59]],
+['trout','пъстърва','pro','*','f','fish',0,[141,20,6.2,0,0,.3,52,.5,3,70,15,4.2,12,1000,51]],
+['mackerel','скумрия','pro','*','f','fish',0,[205,18.6,13.9,0,0,1.6,12,.6,.4,50,16,8.7,1,2300,90]],
+['whitefish','бяла риба (хек, треска)','pro','*','f','fish',0,[82,17.8,.7,0,0,.4,16,.5,1,12,.9,.9,7,200,54]],
+['redlentils','червена леща','leg','*','','leg',0,[358,24,2.2,63,11,7.4,48,3.6,1.7,2,0,0,204,0,7]],
+['greenlentils','зелена леща','leg','*','','leg',0,[352,24.6,1.1,63,10.7,6.5,35,3.3,4.5,2,0,0,479,0,6]],
+['whitebeans','бял боб','leg','*','','leg',0,[333,23.4,.9,60,15,10.4,240,3.7,0,0,0,0,388,0,16]],
+['chickpeas','нахут','leg','*','','leg',0,[378,20.5,6,63,12,4.3,57,2.8,4,3,0,0,557,0,24]],
+['oats','овесени ядки','gra','*','g','',0,[379,13.2,6.5,67.7,10.1,4.3,52,3.6,0,0,0,0,32,0,6]],
+['rice','ориз','gra','*','','',0,[360,6.6,.6,79,1,.8,9,1.1,0,0,0,0,8,0,1]],
+['buckwheat','елда','gra','*','','',0,[343,13.3,3.4,71.5,10,2.2,18,2.4,0,0,0,0,30,0,1]],
+['bulgur','булгур','gra','*','g','',0,[342,12.3,1.3,75.9,18.3,2.5,35,1.9,0,1,0,0,27,0,17]],
+['pasta','паста','gra','*','g','',0,[371,13,1.5,75,3.2,1.3,21,1.4,0,0,0,0,18,0,6]],
+['quinoa','киноа','gra','*','','',0,[368,14.1,6.1,64.2,7,4.6,47,3.1,0,1,0,0,184,0,5]],
+['cornmeal','царевичен грис','gra','*','','',0,[362,8.1,3.6,76.9,7.3,2.4,6,1.8,0,11,0,0,25,0,5]],
+['flour','брашно','gra','*','g','',0,[364,10.3,1,76.3,2.7,1.2,15,.7,0,0,0,0,26,0,2]],
+['bread','пълнозърнест хляб','gra','*','g','',0,[250,12.5,3.5,43,6,2.5,100,1.8,0,0,0,0,40,0,450]],
+['carrot','моркови','veg','*','','',0,[41,.9,.2,9.6,2.8,.3,33,.24,5.9,835,0,0,19,0,69]],
+['potato','картофи','veg','*','','',0,[77,2,.1,17,2.2,.8,12,.3,19.7,0,0,0,15,0,6]],
+['onion','лук','veg','*','','',0,[40,1.1,.1,9.3,1.7,.2,23,.2,7.4,0,0,0,19,0,4]],
+['sweetpotato','сладък картоф','veg','aw','','',0,[86,1.6,.1,20.1,3,.6,30,.3,2.4,709,0,0,11,0,55]],
+['pumpkin','тиква','veg','aw','','',0,[26,1,.1,6.5,.5,.8,21,.3,9,426,0,0,16,0,1]],
+['zucchini','тиквички','veg','s','','',0,[17,1.2,.3,3.1,1,.4,16,.3,17.9,10,0,0,24,0,8]],
+['broccoli','броколи','veg','pa','','',1,[34,2.8,.4,6.6,2.6,.7,47,.4,89,31,0,0,63,0,33]],
+['cauliflower','карфиол','veg','aw','','',1,[25,1.9,.3,5,2,.4,22,.3,48,0,0,0,57,0,30]],
+['spinach','спанак','veg','pa','','',1,[23,2.9,.4,3.6,2.2,2.7,99,.5,28,469,0,0,194,0,79]],
+['leek','праз','veg','aw','','',0,[61,1.5,.3,14.2,1.8,2.1,59,.1,12,83,0,0,64,0,20]],
+['cabbage','зеле','veg','aw','','',0,[25,1.3,.1,5.8,2.5,.5,40,.2,36.6,5,0,0,43,0,18]],
+['peas','грах','veg','p','','',1,[77,5.2,.4,13.6,4.5,1.5,22,.7,18,38,0,0,59,0,5]],
+['greenbeans','зелен фасул','veg','s','','',1,[31,1.8,.2,7,2.7,1,37,.24,12.2,35,0,0,33,0,6]],
+['tomato','домати','veg','sa','','',0,[18,.9,.2,3.9,1.2,.3,10,.2,13.7,42,0,0,15,0,5]],
+['cannedtomato','домати от буркан/пасата','veg','*','','',0,[32,1.6,.3,7,1.9,1,34,.3,10,20,0,0,10,0,10]],
+['pepper','чушки','veg','sa','','',0,[31,1,.3,6,2.1,.4,7,.25,128,157,0,0,46,0,4]],
+['cucumber','краставици','veg','s','','',0,[15,.65,.1,3.6,.5,.3,16,.2,2.8,5,0,0,7,0,2]],
+['beet','цвекло','veg','aw','','',0,[43,1.6,.2,9.6,2.8,.8,16,.35,4.9,2,0,0,109,0,78]],
+['avocado','авокадо','fru','*','','',0,[160,2,14.7,8.5,6.7,.55,12,.64,10,7,0,0,81,0,7]],
+['apple','ябълки','fru','awp','','',0,[52,.3,.2,13.8,2.4,.1,6,.04,4.6,3,0,0,3,0,1]],
+['pear','круши','fru','a','','',0,[57,.4,.1,15.2,3.1,.2,9,.1,4.3,1,0,0,7,0,1]],
+['banana','банани','fru','*','','',0,[89,1.1,.3,22.8,2.6,.26,5,.15,8.7,3,0,0,20,0,1]],
+['mandarin','мандарини','fru','aw','','',0,[53,.8,.3,13.3,1.8,.15,37,.07,26.7,34,0,0,16,0,2]],
+['kiwi','киви','fru','aw','','',0,[61,1.1,.5,14.7,3,.3,34,.14,92.7,4,0,0,25,0,3]],
+['strawberry','ягоди','fru','p','','',0,[32,.7,.3,7.7,2,.4,16,.14,58.8,1,0,0,24,0,1]],
+['cherry','череши','fru','s','','',0,[63,1.1,.2,16,2.1,.36,13,.07,7,3,0,0,4,0,0]],
+['apricot','кайсии','fru','s','','',0,[48,1.4,.4,11,2,.4,13,.2,10,96,0,0,9,0,1]],
+['peach','праскови','fru','s','','',0,[39,.9,.25,9.5,1.5,.25,6,.17,6.6,16,0,0,4,0,0]],
+['watermelon','диня','fru','s','','',0,[30,.6,.15,7.6,.4,.24,7,.1,8.1,28,0,0,3,0,1]],
+['plum','сливи','fru','sa','','',0,[46,.7,.3,11.4,1.4,.17,6,.1,9.5,17,0,0,5,0,0]],
+['grapes','грозде','fru','a','','',0,[69,.7,.2,18,.9,.36,10,.07,3.2,3,0,0,2,0,2]],
+['berries','горски плодове (замразени)','fru','*','','',0,[57,.7,.3,14.5,2.4,.3,6,.16,9.7,3,0,0,6,0,1]],
+['walnuts','орехи (смлени)','nut','*','n','',0,[654,15.2,65.2,13.7,6.7,2.9,98,3.1,1.3,1,0,0,98,0,2]],
+['peanutbutter','фъстъчено масло','nut','*','n','',0,[588,25,50,20,6,1.9,43,2.5,0,0,0,0,87,0,17]],
+['tahini','тахан','nut','*','n','',0,[595,17,54,21,9.3,6,140,4.6,0,3,0,0,98,0,35]]
+].forEach(([id,name,cat,sea,tag,pt,fz,n])=>{ING[id]={id,name,cat,sea,tag,pt,fz:!!fz,n}});
+const STAPLE=new Set(['water','oil']);
+const DEF_PANTRY=['carrot','potato','onion','apple','banana','mandarin','pumpkin','sweetpotato','broccoli','peas','cannedtomato','berries','oats','rice','pasta','bread','flour','milk','yogurt','izvara','sirene','kashkaval','butter','egg','chickenbreast','beef','salmon','redlentils','whitebeans','walnuts'];
 
-<footer>
-  Self-hosted, no backend, no tracking, nothing leaves the browser. Recipes are general infant-feeding guidance, not medical or oncology-nutrition advice.
-</footer>
+/* Порциите са за 2–3 години (мащаб 1). Тегло на сурови/сухи продукти. "?" = по желание, "|" = заместител */
+const R=[
+['b1','Овесена каша с банан и орехи','b','oats 25, milk|water 130, banana 50, walnuts 6?','Сварете овесените ядки в млякото (или вода) 5–7 мин до мека каша. Намачкайте банана и го разбъркайте вътре, поръсете със смлени орехи.'],
+['b2','Овесена каша с ябълка и тахан','b','oats 25, milk|water 130, apple 60, tahini 5?','Настържете ябълката и я задушете с 2 с.л. вода 3 мин. Сварете овеса в млякото, добавете ябълката и щипка канела, накрая разбъркайте тахана.'],
+['b3','Елда с мляко и круша','b','buckwheat 25, milk|water 120, pear 60, butter|oil 3?','Сварете изплакнатата елда в двойно количество вода около 15 мин, добавете млякото и варете още 3 мин. Сервирайте с настъргана или задушена круша.'],
+['b4','Бъркани яйца с домат и филийка','b','egg 55, tomato|cannedtomato 50, bread 25, butter|oil 3','Задушете обеления, ситно нарязан домат 2 мин, добавете разбитото яйце и бъркайте до напълно сготвено. Поднесете с филийка на ленти.'],
+['b5','Омлет със спанак и сирене','b','egg 55, spinach 40, sirene 8?, bread 20, oil 3','Накиснете сиренето 30 мин във вода, за да излезе част от солта. Задушете ситно нарязания спанак, залейте с разбитото яйце и натрошеното сирене и изпечете от двете страни.'],
+['b6','Палачинки с извара и банан','b','flour 25, egg 25, milk 60, izvara 40, banana 30, oil 3','Разбъркайте брашно, яйце и мляко на гладко тесто и изпечете тънки палачинки. Намажете с извара, разбъркана с намачкан банан, навийте и нарежете.'],
+['b7','Извара с горски плодове и овес','bx','izvara 60, yogurt 60, berries 60, oats 10','Размразете и леко намачкайте плодовете. Разбъркайте с изварата и киселото мляко, поръсете с овес (за най-малките – накиснат за 10 мин).'],
+['b8','Извара с ягоди','bx','izvara 60, yogurt 60, strawberry 70, oats 10?','Нарежете ягодите на дребно или ги намачкайте и разбъркайте с изварата и киселото мляко.'],
+['b9','Филийка с авокадо и варено яйце','b','bread 30, avocado 35, egg 55','Сварете яйцето 9–10 мин, докато жълтъкът стегне. Намачкайте авокадото върху филийката и поднесете с нарязаното яйце.'],
+['b10','Качамак с кисело мляко','b','cornmeal 30, water 150, butter|oil 4, sirene 8?, yogurt 80','Сварете царевичния грис във водата при постоянно бъркане около 10 мин. Добавете маслото и натрошено накиснато сирене, поднесете с кисело мляко.'],
+['b11','Киноа каша с ябълка','b','quinoa 25, milk|water 120, apple 60, walnuts 5?','Изплакнете киноата и я сварете в млякото около 15 мин. Добавете настъргана ябълка и канела.'],
+['b12','Филийка с тахан и банан','b','bread 35, tahini 8, banana 60, milk 100?','Намажете тънък слой тахан, наредете тънки кръгчета банан и нарежете на ленти. Таханът е само тънко намазан, не с лъжица.'],
+['b13','Мляко с ориз и тиква','b','rice 20, milk 150, pumpkin 60, walnuts 5?','Сварете ориза в малко вода, добавете млякото и настърганата тиква и варете на тих огън около 15 мин до кремообразно. Канела по желание.'],
+['b14','Яйчени мъфини с тиквички','b','egg 55, zucchini 40, pepper 20?, kashkaval 8, flour 10, bread 20?','Разбийте яйцето с брашното, добавете настърганите тиквички, ситната чушка и кашкавала. Печете във формички 18–20 мин на 180°C.'],
+['b15','Овесени палачинки с банан','b','oats 25, egg 30, banana 50, milk|water 40, oil 3, yogurt 50?','Пасирайте всичко на гладко тесто и изпечете малки палачинки в незалепващ тиган. Поднесете с кисело мляко.'],
+['b16','Филийка с извара и краставица','b','bread 30, izvara 50, cucumber 40, tomato 30?','Намажете изварата, поръсете с копър и наредете тънки обелени резени краставица.'],
+['x1','Кисело мляко с банан','x','yogurt 130, banana 50','Намачкайте банана и разбъркайте с киселото мляко. Без захар – бананът подслажда достатъчно.'],
+['x2','Кисело мляко с печена тиква','x','yogurt 120, pumpkin 60, walnuts 4?','Изпечете тиквата (може за няколко дни напред), намачкайте я и разбъркайте с киселото мляко и канела.'],
+['x3','Печена ябълка с орехи','x','apple 120, walnuts 6, yogurt 50?','Издълбайте ябълката, напълнете със смлени орехи и канела и печете 25 мин на 180°C. Поднесете намачкана или на парченца.'],
+['x4','Мандарина с извара','x','mandarin 80, izvara 50','Обелете мандарината, махнете семките и нарежете резенчетата на парченца.'],
+['x5','Киви с кисело мляко','x','kiwi 60, yogurt 120','Обелете кивито, нарежете го на ситно и разбъркайте с киселото мляко. Кивито е от най-богатите на витамин C плодове.'],
+['x6','Ягоди с кисело мляко','x','strawberry 80, yogurt 120','Нарежете ягодите на четири и ги поднесете с киселото мляко.'],
+['x7','Кайсии с извара','x','apricot 80, izvara 50','Махнете костилките, нарежете зрелите кайсии на парченца и поднесете с изварата.'],
+['x8','Диня и малко сирене','x','watermelon 150, sirene 10','Махнете семките и нарежете динята на хапки. Сиренето е накиснато и в малко количество.'],
+['x9','Хумус с моркови на пара','x','chickpeas 15, tahini 5, oil 4, carrot 50, bread 15?','Сварете накиснатия нахут до много меко и го пасирайте с тахан, зехтин, лимонов сок и малко вода. Морковите – на пръчици, сварени на пара до меко.'],
+['x10','Смути от горски плодове','x','berries 60, banana 40, yogurt 120','Пасирайте всичко до гладко. Поднесете в чаша или с лъжичка.'],
+['x11','Мляко с ориз','x','rice 15, milk 150, apple 40?','Сварете ориза в малко вода, добавете млякото и варете на тих огън до сгъстяване. Подсладете с настъргана ябълка и канела вместо захар.'],
+['x12','Круша и кашкавал','x','pear 90, kashkaval 12','Изберете зряла мека круша, нарежете на тънки резени; кашкавалът – на тънки пръчици.'],
+['x13','Грозде с извара','x','grapes 70, izvara 50','Нарежете всяко зърно на четири по дължина – цели зърна са риск от задавяне.'],
+['x14','Череши с кисело мляко','x','cherry 80, yogurt 100','Махнете костилките, нарежете на четири и разбъркайте с киселото мляко.'],
+['x15','Сливи с кисело мляко и овес','x','plum 80, yogurt 100, oats 10','Нарежете сливите на дребно (или ги задушете 5 мин) и поднесете с киселото мляко и овеса.'],
+['x16','Праскова с извара','x','peach 100, izvara 50','Обелете зрялата праскова, нарежете на парченца и смесете с изварата.'],
+['x17','Таратор с хлебче','x','cucumber 60, yogurt 120, walnuts 5, oil 3, bread 15','Настържете обелената краставица, разредете киселото мляко с малко студена вода, добавете копър, смлени орехи и зехтин. Без сол.'],
+['x18','Авокадо пюре с филийка','x','avocado 40, bread 20, tomato 30?','Намачкайте авокадото с няколко капки лимон и го намажете на ленти хляб.'],
+['x19','Банан с фъстъчено масло','x','banana 70, peanutbutter 6','Тънко намажете фъстъчено масло (100% фъстъци, без сол и захар) върху кръгчета банан. Никога не давайте с лъжица – лепне и се задавят.'],
+['x20','Салатка от цвекло и ябълка','x','beet 40, apple 50, yogurt 50, walnuts 4?','Сварете или изпечете цвеклото, настържете го с ябълката и разбъркайте с киселото мляко.'],
+['x21','Плодова чинийка','x','banana 50, mandarin|kiwi|pear|apple|peach|apricot|strawberry|plum 60, walnuts 4?','Нарежете плодовете на хапки (меките – на по-едро, твърдите – на тънки резени) и поръсете със смлени орехи.'],
+['x22','Печена тиква с канела','x','pumpkin|sweetpotato 100, tahini 4?','Нарежете на кубчета, печете 25 мин на 190°C до меко и поръсете с канела. Може с капка тахан.'],
+['x23','Варено яйце със зеленчукови пръчици','x','egg 30, carrot|cucumber|pepper 40, bread 15?','Сварете яйцето 10 мин и го нарежете. Морковите – сварени на пара до меко, краставицата и чушката – на тънки обелени пръчици.'],
+['m1','Пилешка супа със зеленчуци и ориз','m','chickenbreast|chickenthigh|turkey 35, rice 15, carrot 40, potato 50, onion 15?, yogurt 20?, egg 10?, bread 15?','Сварете месото с нарязаните зеленчуци около 25 мин, добавете ориза за още 15 мин и нарежете месото ситно. За застройка разбийте яйцето с киселото мляко, темперирайте с бульон и върнете в супата, като я довършите на тих огън, докато яйцето стегне.'],
+['m2','Чорба от червена леща','m','redlentils 30, carrot 40, onion 15?, cannedtomato|tomato 40, oil 4, bread 20?','Задушете лука и моркова, добавете изплакнатата леща, доматите и 300 мл вода и варете 20 мин до разпадане. Пасирайте за по-гладка чорба.','Лещата е сред най-добрите растителни източници на желязо, а доматът с витамин C помага то да се усвои.'],
+['m3','Боб чорба по детски','m','whitebeans 30, carrot 30, onion 15?, pepper 20?, cannedtomato|tomato 30, oil 4, bread 20?','Накиснете боба вечерта. Сварете го до много меко, като смените водата веднъж, добавете задушените зеленчуци и доматите и варете още 20 мин. Подправете с джоджен и чубрица вместо сол.'],
+['m4','Задушено пиле с ориз, моркови и грах','m','chickenthigh|chickenbreast|turkey 40, rice 25, carrot 30, peas 25, oil 4','Задушете нарязаното на хапки месо с моркова, добавете ориза, граха и двойно количество вода и гответе на тих огън 20 мин.'],
+['m5','Кюфтенца на фурна с картофено пюре','m','beef|turkey 40, onion 10?, oats 6, egg 10?, potato 90, milk|water 25, butter|oil 4','Омесете каймата с настърган лук, овес и яйце, оформете малки кюфтенца и печете 20 мин на 190°C, докато се изпекат изцяло. Сварете картофите и ги намачкайте с млякото и маслото.'],
+['m6','Детска мусака','m','beef|turkey 35, potato 80, carrot 25, cannedtomato|tomato 25, egg 15, yogurt 30, oil 4','Запържете каймата с настъргания морков и доматите, смесете с нарязаните на кубчета картофи и печете 35 мин на 190°C. Залейте с яйце, разбито с кисело мляко, и печете още 10 мин.'],
+['m7','Пиле с броколи и киноа','m','chickenbreast|chickenthigh|turkey 40, broccoli 50, quinoa 25, oil 4, kashkaval 6?','Сварете киноата 15 мин. Задушете ситно нарязаното пиле, добавете розичките броколи и малко вода и гответе до меко. Смесете и поръсете с кашкавал.'],
+['m8','Сьомга с картофи и тиквички на фурна','m','salmon|trout 35, potato 80, zucchini 50, oil 4, yogurt 30?','Наредете картофите и тиквичките на кубчета, полейте със зехтин и печете 20 мин. Добавете рибата и печете още 15 мин. Махнете кожата и проверете за кости.'],
+['m9','Сьомга с пюре от сладък картоф','m','salmon|trout 35, sweetpotato 90, broccoli 40, butter|oil 3','Изпечете или сварете сладкия картоф и го намачкайте с маслото. Сгответе рибата на пара или фурна 12–15 мин, броколите – на пара.'],
+['m10','Бяла риба с ориз и моркови','m','whitefish 50, rice 25, carrot 40, butter|oil 5','Сварете ориза с нарязания морков. Задушете рибата на пара 10 мин, раздробете я с вилица и проверете внимателно за кости.'],
+['m11','Скумрия с картофено пюре и цвекло','m','mackerel 35, potato 90, milk|water 25, beet 40, butter|oil 3','Печете скумрията 20 мин на 180°C и отделете много внимателно всички кости. Поднесете с картофено пюре и сварено, настъргано цвекло.'],
+['m12','Паста с пуешко болонезе','m','pasta 30, turkey|beef 35, cannedtomato|tomato 60, carrot 25, onion 10?, oil 4, kashkaval 6?','Задушете лука и настъргания морков, добавете каймата и доматите и варете 20 мин. Смесете с варената паста и поръсете с кашкавал.'],
+['m13','Паста с тиквички и извара','m','pasta 30, zucchini 70, izvara 40, oil 4, kashkaval 5?','Задушете настърганите тиквички 5 мин, разбъркайте с изварата и малко от водата на пастата и смесете с пастата.'],
+['m14','Спанак с ориз и яйце','m','spinach 80, rice 25, egg 30, onion 10?, oil 4, yogurt 40?','Задушете лука и ситно нарязания спанак, добавете ориза и вода и гответе 18 мин. Поднесете с твърдо сварено, нарязано яйце и кисело мляко.'],
+['m15','Зелен фасул яхния','m','greenbeans 80, potato 40, carrot 25, tomato|cannedtomato 40, onion 10?, oil 5, bread 20, yogurt 40?','Нарежете фасула на парченца и го задушете с лука и моркова. Добавете картофите, доматите и вода и варете до много меко, около 30 мин.'],
+['m16','Пълнени чушки с кайма и ориз','m','pepper 80, beef|turkey 30, rice 20, tomato|cannedtomato 30, oil 3, yogurt 40?','Напълнете чушките със задушена кайма, ориз и домат, налейте вода до половината и печете 45 мин на 190°C. Махнете кожата на чушката преди сервиране.'],
+['m17','Зеле с ориз и пилешко','m','cabbage 80, rice 20, chickenbreast|chickenthigh|turkey 30, carrot 25, cannedtomato 30, oil 4','Задушете ситно нарязаното зеле и моркова, добавете месото на хапки, ориза, доматите и вода. Печете или гответе на тих огън 35 мин до много меко.'],
+['m18','Детски гювеч','m','pork|chickenthigh|turkey 35, potato 60, carrot 25, peas 25, pepper 25?, cannedtomato|tomato 30, oil 4, bread 20?','Смесете месото и зеленчуците на кубчета, доматите и малко вода в гювече и печете 50 мин на 180°C до много меко.'],
+['m19','Крем супа от тиква с червена леща','m','pumpkin 100, redlentils 20, carrot 25, onion 10?, oil 4, bread 20?, yogurt 20?','Задушете лука и моркова, добавете тиквата, лещата и 300 мл вода и варете 20 мин. Пасирайте и поднесете с лъжица кисело мляко.'],
+['m20','Крем супа от карфиол и броколи','m','cauliflower 60, broccoli 50, potato 40, milk|water 50, kashkaval 8, bread 20?','Сварете зеленчуците до меко, пасирайте с млякото и разбъркайте настъргания кашкавал.'],
+['m21','Пилешко с картофи и моркови на фурна','m','chickenthigh|chickenbreast 45, potato 90, carrot 40, oil 4','Печете месото с нарязаните картофи и моркови 45 мин на 190°C, покрито първите 30 мин. Обезкостете и нарежете на хапки.'],
+['m22','Нахут яхния със сладък картоф','m','chickpeas 25, sweetpotato|pumpkin|potato 60, carrot 25, cannedtomato|tomato 40, oil 4, rice 15?','Сварете накиснатия нахут до много меко. Задушете зеленчуците, добавете нахута, доматите и вода и варете 20 мин. Намачкайте част от нахута за най-малките.'],
+['m23','Ризото с грах и пилешко','m','rice 25, peas 30, chickenbreast|turkey|chickenthigh 30, butter|oil 4, kashkaval 6?, onion 10?','Задушете лука и месото, добавете ориза и постепенно гореща вода при бъркане. След 12 мин сложете граха и гответе още 6 мин, накрая – масло и кашкавал.'],
+['m24','Булгур с телешко и зеленчуци','m','bulgur 25, beef|turkey 30, pepper 25?, carrot 25, cannedtomato|tomato 40, oil 3','Задушете каймата със зеленчуците, добавете булгура, доматите и двойно количество вода и гответе 15 мин.'],
+['m25','Зелена леща с ориз','m','greenlentils 30, rice 10, carrot 25, onion 10?, cannedtomato|tomato 40, oil 4, yogurt 40?','Сварете лещата 20 мин, добавете задушените зеленчуци, доматите и ориза и варете още 15 мин до гъсто.'],
+['m26','Картофена яхния с пуешко','m','turkey|chickenbreast|chickenthigh 35, potato 80, carrot 25, peas 20?, cannedtomato|tomato 30, oil 4','Задушете месото на хапки и моркова, добавете картофите, доматите и вода и варете 25 мин; граха – за последните 8 мин.'],
+['m27','Пъстърва с булгур и моркови','m','trout|salmon|whitefish 40, bulgur 25, carrot 40, butter|oil 4','Печете рибата 15 мин на 180°C и отделете костите. Сварете булгура с настъргания морков.'],
+['m28','Праз с ориз','m','leek 70, rice 25, carrot 20, oil 4, yogurt 50','Нарежете праза на ситно, задушете го с моркова, добавете ориза и вода и гответе 20 мин. Поднесете с кисело мляко.'],
+['m29','Картофи, тиквички и яйце на фурна','m','potato 80, zucchini 50, egg 50, kashkaval 8, oil 3','Изпечете картофите и тиквичките на кубчета 25 мин, залейте с разбитото яйце и кашкавала и печете още 10 мин до стягане.'],
+['m30','Сладък картоф с боб и кисело мляко','m','sweetpotato 100, whitebeans 20, yogurt 50, oil 3','Изпечете сладкия картоф, смесете с много меко сварения боб и намачкайте. Поднесете с кисело мляко и копър.'],
+['m31','Супа топчета','m','beef|turkey 30, rice 10, potato 40, carrot 30, pepper 20?, egg 10?, yogurt 20?, bread 15?','Омесете каймата с ориза и оформете малки топчета. Сварете зеленчуците 10 мин, пуснете топчетата и варете още 20 мин. Застройте с яйце и кисело мляко на тих огън.']
+].map(([id,name,slot,s,steps,tip])=>({id,name,slot,steps,tip:tip||'',ing:s.split(',').map(x=>{const m=x.trim().match(/^([a-z|]+) (\d+)(\?)?$/);if(!m)throw Error('bad '+x);return {alts:m[1].split('|'),g:+m[2],opt:!!m[3]}})}));
+
+const GROUPS=[
+{id:'t',from:15,to:23,name:'15–23 месеца',scale:.8,milk:200,kcal:[700,900],fat:[35,40],tg:{p:11,fib:10,fe:7,ca:450,zn:4.3,vc:20,va:250,vd:15,b12:1.5,fol:120,om3:100,na:800}},
+{id:'p',from:24,to:47,name:'2–3 години',scale:1,milk:250,kcal:[950,1200],fat:[35,40],tg:{p:12,fib:10,fe:7,ca:450,zn:4.3,vc:20,va:250,vd:15,b12:1.5,fol:120,om3:250,na:800}},
+{id:'k',from:48,to:83,name:'4–6 години',scale:1.3,milk:250,kcal:[1200,1500],fat:[20,35],tg:{p:16,fib:14,fe:7,ca:800,zn:5.5,vc:30,va:300,vd:15,b12:1.5,fol:140,om3:250,na:1200}},
+{id:'s',from:84,to:120,name:'7–10 години',scale:1.7,milk:250,kcal:[1500,1900],fat:[20,35],tg:{p:24,fib:16,fe:11,ca:800,zn:7.4,vc:45,va:400,vd:15,b12:2.5,fol:200,om3:250,na:2000}}];
+const groupOf=m=>GROUPS.find(g=>m>=g.from&&m<=g.to)||GROUPS[GROUPS.length-1];
+const SLOTS=[{k:'b',t:'8:00',n:'Закуска'},{k:'x',t:'10:30',n:'Междинна'},{k:'m',t:'12:30',n:'Обяд'},{k:'x',t:'16:00',n:'Следобедна'},{k:'m',t:'18:30',n:'Вечеря'}];
+const FILL=[2,4,0,1,3];
+const GK={p:1,fib:1,fe:2,ca:1.5,zn:1,vc:1,va:.6,om3:.6,fol:.5};
+
+const inSea=(x,s)=>x.sea!='*'&&x.sea.includes(s);
+function resolve(r,c){
+  const items=[],missing=[];
+  for(const it of r.ing){
+    const ok=it.alts.filter(a=>!ING[a].tag||!c.excl.has(ING[a].tag));
+    if(!ok.length){if(it.opt)continue;return null}
+    const have=ok.find(a=>STAPLE.has(a)||c.pantry.has(a));
+    if(have)items.push([have,it.g]);
+    else if(!it.opt){missing.push(ok[0]);items.push([ok[0],it.g])}
+  }
+  let ss=0,np=0,seasonal=0,off=0;
+  for(const [id] of items){const x=ING[id];if(x.cat=='veg'||x.cat=='fru'){np++;const on=x.sea=='*'||x.sea.includes(c.season);ss+=on?1:x.fz?.6:0;if(x.sea!='*'){if(on)seasonal++;else off++}}}
+  const p=items.find(([id])=>ING[id].pt);
+  return {r,items,missing,season:np?ss/np:.7,inSeason:seasonal>0&&off==0,pt:p?ING[p[0]].pt:''};
+}
+function zero(){const t={};for(const k of NK)t[k]=0;return t}
+function nut(items,scale){const t=zero();for(const [id,g] of items){const n=ING[id].n;for(let i=0;i<NK.length;i++)t[NK[i]]+=n[i]*g*scale/100}return t}
+function add(a,b){const t={};for(const k of NK)t[k]=a[k]+b[k];return t}
+function deficit(T,tg){let s=0;for(const k in GK)s+=GK[k]*Math.max(0,1-T[k]/tg[k]);return s}
+function dayTotals(day,c){let T=nut(c.milk>0?[['milk',c.milk]]:[],1);for(const m of day)if(m)T=add(T,nut(m.items,c.g.scale));return T}
+function candidates(k,c){return R.filter(r=>r.slot.includes(k)).map(r=>resolve(r,c)).filter(x=>x&&x.missing.length<=(c.miss?1:0))}
+function pick(i,day,c,w,avoid){
+  const dd=day.map((m,j)=>j==i?null:m),T=dayTotals(dd,c),tg=c.g.tg,base=deficit(T,tg);
+  const used=new Set(dd.filter(Boolean).map(m=>m.r.id));if(avoid)used.add(avoid);
+  let best=null,bs=-1e9;
+  for(const x of candidates(SLOTS[i].k,c)){
+    if(used.has(x.r.id))continue;
+    const n=nut(x.items,c.g.scale);
+    let s=Math.random()*1.2+x.season*.8+(base-deficit(add(T,n),tg));
+    if(T.na+n.na>tg.na)s-=1.5;
+    s-=w.hist.filter(h=>h==x.r.id).length*.9;
+    if(x.pt&&dd.some(m=>m&&m.pt==x.pt))s-=.8;
+    s-=x.missing.length*1.6;
+    if(w.wk&&SLOTS[i].k=='m'){if(x.pt=='fish'&&w.wk.fish<2)s+=.9;if(x.pt=='leg'&&w.wk.leg<3)s+=.5;if(x.pt=='red'&&w.wk.red>=3)s-=1}
+    if(s>bs){bs=s;best=x}
+  }
+  return best;
+}
+function planDay(c,w){const day=[null,null,null,null,null];for(const i of FILL)day[i]=pick(i,day,c,w);return day}
+function planWeek(c,hist){
+  const w={hist:hist.slice(),wk:{fish:0,leg:0,red:0}},days=[];
+  for(let d=0;d<7;d++){const day=planDay(c,w);days.push(day);day.forEach((m,i)=>{if(!m)return;w.hist.push(m.r.id);if(SLOTS[i].k=='m'&&w.wk[m.pt]!=null)w.wk[m.pt]++})}
+  return days;
+}
+</script>
 
 <script>
-/* ---------- DATA ---------- */
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+{
+const $=s=>document.querySelector(s);
+const KEY='detsko-menu-v1';
+let S={age:15,season:null,pantry:DEF_PANTRY.slice(),excl:[],miss:true,milk:null,mode:'day',hist:[]};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j=='object')S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let day=null,week=null,sel=0;
 
-// Bulgarian seasonal produce by month (fresh/local availability, not greenhouse imports)
-const SEASON = {
-  January:["pumpkin/squash","carrot","potato","leek","cabbage","apple (stored)","quince (stored)"],
-  February:["pumpkin/squash","carrot","potato","leek","cabbage","apple (stored)"],
-  March:["spinach","leek","carrot","cabbage","spring onion","radish"],
-  April:["spinach","lettuce","spring onion","radish","peas (early)","new potato"],
-  May:["peas","lettuce","spinach","strawberry","radish","zucchini (early)","cherry (late)"],
-  June:["zucchini","cherry","apricot","green beans","carrot","new potato","peas"],
-  July:["tomato","pepper","zucchini","eggplant","peach","apricot","plum","green beans","corn","watermelon"],
-  August:["tomato","pepper","eggplant","peach","plum","melon","watermelon","corn","grape (early)"],
-  September:["tomato","pepper","grape","apple","pear","pumpkin/squash","cauliflower"],
-  October:["pumpkin/squash","apple","pear","quince","grape","leek","cauliflower","broccoli"],
-  November:["pumpkin/squash","apple","pear","quince","leek","cabbage","cauliflower"],
-  December:["pumpkin/squash","carrot","potato","leek","cabbage","apple (stored)","quince (stored)"]
-};
+const EXCL=[['d','мляко'],['e','яйца'],['g','глутен'],['f','риба'],['m','месо'],['n','ядки и семена']];
+const HL=[['fe',.25,'желязо'],['ca',.3,'калций'],['vc',.5,'вит. C'],['om3',.5,'омега-3'],['fib',.25,'фибри'],['vd',.2,'вит. D']];
+const ROWS=[['p','Белтъчини','г'],['fib','Фибри','г'],['fe','Желязо','мг'],['ca','Калций','мг'],['zn','Цинк','мг'],['vc','Витамин C','мг'],['va','Витамин A','µg'],['vd','Витамин D','µg'],['b12','Витамин B12','µg'],['fol','Фолат','µg'],['om3','Омега-3 EPA+DHA','мг'],['na','Натрий','мг']];
+const DN=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+const TEX={t:'Текстура: меко, на парченца около 1 см или намачкано с вилица; месото – ситно.',p:'Текстура: хапки колкото нокътя на палеца; твърдите плодове – настъргани или на тънки резени.',k:'Нарежете на хапки; суровите зеленчуци могат да са на тънки пръчици.',s:''};
+const TIPS={
+t:['Режим: 3 основни хранения и 2 междинни. За пиене – вода; без сокове и подсладени напитки.','Мляко: пълномаслено, около 300–400 мл на ден заедно с киселото мляко. Над 500 мл изтласква храните с желязо.','Без добавена сол и захар. Сиренето и кашкавалът са солени – по малко, бялото сирене накиснато.','Задавяне: без цели ядки, пуканки и твърди сурови зеленчуци. Грозде, череши и чери домати – на четири по дължина; ябълката – настъргана или задушена.','Яйцата и месото – напълно сготвени. Рибата – без кости; избягвайте риба меч, акула и голям тон заради живака.','Желязото е най-трудно за покриване на тази възраст – давайте месо, леща, боб или яйца всеки ден, с плод или зеленчук, богат на витамин C.','Витамин D рядко се набавя от храната – попитайте педиатъра за добавка, особено октомври–април.','Вие решавате какво и кога, детето – колко. Порциите са ориентир; апетитът варира от ден на ден.'],
+p:['Режим: 3 основни хранения и 2 междинни, по едно и също време. Вода за пиене.','Мляко и млечни: около 3 порции на ден (около 350 мл мляко); не повече от 500 мл.','Цели ядки – не преди 5 години; смлени или като тънко намазана паста – да.','Сол: до 2 г на ден, включително от хляба и сиренето. Без добавена захар.','Нека детето яде само с лъжица и вилица и опитва нови храни по 10–15 пъти – отказът е нормален.','Риба 2 пъти седмично, едната мазна (сьомга, скумрия, пъстърва), без кости.','Витамин D – попитайте педиатъра за добавка през тъмните месеци.'],
+k:['Семейна храна, нарязана на хапки. Суровите зеленчуци вече са добра междинна закуска.','Мляко и млечни: 2–3 порции на ден.','Цели ядки – след 5-годишна възраст и под наблюдение.','Сол: до 3 г на ден, включително от хляба и сиренето.','Включвайте детето: да мие плодове, да бърка, да избира зеленчука за обяда.','Риба 2 пъти седмично, едната мазна.','Витамин D – особено октомври–април, попитайте педиатъра.'],
+s:['Закуска преди училище; в кутията – плод или зеленчук и източник на белтък.','Сол: до 5 г на ден. Вода вместо сокове и газирани напитки.','Риба 2 пъти седмично, едната мазна.','Нека детето приготви само по една проста рецепта от менюто седмично.','Витамин D – през тъмните месеци обсъдете добавка с лекаря.']};
 
-// Ingredient categories for the "fridge" tab
-const FRIDGE_GROUPS = {
-  "Vegetables": ["pumpkin/squash","carrot","potato","leek","cabbage","spinach","zucchini","pepper","tomato","eggplant","cauliflower","broccoli","peas","green beans","corn","sweet potato"],
-  "Fruit": ["apple","pear","quince","apricot","peach","plum","strawberry","banana","melon","watermelon","grape"],
-  "Grains & legumes": ["rice","oats","millet","semolina","red lentils","yellow lentils","bread (soft)","pasta (small shapes)"],
-  "Dairy & protein": ["yogurt (plain)","kashkaval/soft cheese","cottage cheese","chicken breast","turkey","beef mince","white fish"],
-  "Pantry": ["olive oil","sunflower oil","cinnamon","dill","parsley"]
-};
-
-// Recipes. season: array of months they're best made with fresh local produce (still fine off-season with stored/frozen).
-const RECIPES = [
-  {
-    name:"Pumpkin & carrot mash with cinnamon",
-    season:["January","February","November","December","October"],
-    texture:"Smooth mash",
-    ingredients:["pumpkin/squash","carrot","olive oil","cinnamon"],
-    steps:"Steam diced pumpkin and carrot 12–15 min until very soft. Mash or blend with a little cooking water and a drop of olive oil. Pinch of cinnamon, no added sugar."
-  },
-  {
-    name:"Leek & potato soft mash",
-    season:["January","February","October","November","December"],
-    texture:"Smooth mash",
-    ingredients:["leek","potato","olive oil"],
-    steps:"Sweat sliced leek (white part) in a little oil, add diced potato and water, simmer until soft, mash or blend to a smooth texture."
-  },
-  {
-    name:"Braised cabbage & carrot with rice",
-    season:["January","February","November","December"],
-    texture:"Soft minced / lumpy-mash",
-    ingredients:["cabbage","carrot","rice","olive oil"],
-    steps:"Cook rice soft. Finely shred cabbage and carrot, braise gently in water/oil until very tender, mix through the rice, mash lightly with a fork."
-  },
-  {
-    name:"Apple & quince stewed compote",
-    season:["January","February","October","November","December"],
-    texture:"Smooth purée",
-    ingredients:["apple","quince","cinnamon"],
-    steps:"Peel, core and dice; simmer with a splash of water until soft (quince needs longer than apple). Blend or mash. No added sugar — both fruits sweeten well on their own."
-  },
-  {
-    name:"Spinach & potato mash",
-    season:["March","April"],
-    texture:"Smooth mash",
-    ingredients:["spinach","potato","olive oil"],
-    steps:"Boil potato until soft. Wilt fresh spinach in a splash of water 2–3 min. Mash together with a little oil until smooth."
-  },
-  {
-    name:"Pea & mint soft purée",
-    season:["April","May","June"],
-    texture:"Smooth purée",
-    ingredients:["peas","olive oil"],
-    steps:"Boil peas 4–5 min until tender, blend with a little cooking water and oil until smooth (sieve if you want it silkier for younger palates)."
-  },
-  {
-    name:"Zucchini & rice soft mash",
-    season:["May","June","July"],
-    texture:"Soft mash",
-    ingredients:["zucchini","rice","olive oil"],
-    steps:"Cook rice soft. Steam diced zucchini until very tender. Mash together lightly, leaving a bit of texture if baby is used to lumps."
-  },
-  {
-    name:"Apricot & millet breakfast mash",
-    season:["June","July"],
-    texture:"Soft mash",
-    ingredients:["apricot","millet"],
-    steps:"Cook millet soft in water until porridge-like. Stew peeled, pitted apricot until soft, mash through — naturally sweet, no sugar needed."
-  },
-  {
-    name:"Green bean & potato soft mash",
-    season:["June","July","August"],
-    texture:"Soft mash / finger food",
-    ingredients:["green beans","potato","olive oil"],
-    steps:"Steam trimmed green beans and diced potato until very soft. For finger food, serve beans whole and very soft (squashes easily between two fingers) with mashed potato alongside."
-  },
-  {
-    name:"Slow-cooked tomato, pepper & zucchini (mini lyutenitsa style, no egg/no salt)",
-    season:["July","August","September"],
-    texture:"Soft mash",
-    ingredients:["tomato","pepper","zucchini","olive oil"],
-    steps:"Peel and deseed tomato and pepper. Stew all three vegetables slowly with a little oil until completely soft and jammy, about 25–30 min. Mash to desired texture. No salt, no sugar."
-  },
-  {
-    name:"Peach & plum stewed fruit",
-    season:["July","August"],
-    texture:"Smooth purée",
-    ingredients:["peach","plum"],
-    steps:"Peel, pit and dice; stew gently in a splash of water until soft, mash or blend. Great mixed into plain yogurt for older 11-month palates if dairy is tolerated."
-  },
-  {
-    name:"Corn & carrot soft mash",
-    season:["July","August","September"],
-    texture:"Soft mash",
-    ingredients:["corn","carrot","olive oil"],
-    steps:"Steam fresh corn kernels and diced carrot until very soft, blend or mash well (corn skins can be a choking risk whole at this age — always mash, don't serve loose kernels)."
-  },
-  {
-    name:"Grape & pear soft compote",
-    season:["September","October"],
-    texture:"Smooth purée",
-    ingredients:["grape","pear"],
-    steps:"Peel and deseed grapes fully (whole/halved grapes are a choking hazard at this age). Stew with peeled diced pear until soft, mash to a smooth purée."
-  },
-  {
-    name:"Cauliflower & potato soft mash",
-    season:["September","October","November"],
-    texture:"Smooth mash",
-    ingredients:["cauliflower","potato","olive oil"],
-    steps:"Steam cauliflower florets and diced potato until very tender, mash together with a little oil until smooth."
-  },
-  {
-    name:"Broccoli & leek soft mash",
-    season:["October","November"],
-    texture:"Smooth mash",
-    ingredients:["broccoli","leek","olive oil"],
-    steps:"Steam broccoli florets and softened leek until tender, mash or blend with a little cooking water."
-  },
-  {
-    name:"Lentil & carrot soft dhal-style mash",
-    season:["January","February","March","October","November","December"],
-    texture:"Soft mash",
-    ingredients:["red lentils","carrot","olive oil"],
-    steps:"Simmer rinsed red lentils with diced carrot in water until both fall apart, about 20 min. Mash to a soft, slightly textured consistency — good iron-rich option, egg-free by nature."
-  },
-  {
-    name:"Chicken, carrot & potato soft stew",
-    season:["January","February","March","October","November","December"],
-    texture:"Soft mash / minced",
-    ingredients:["chicken breast","carrot","potato","olive oil"],
-    steps:"Poach chicken breast until cooked through, shred finely or blend. Cook carrot and potato soft, mash. Combine — a protein-rich egg-free option."
-  },
-  {
-    name:"White fish, potato & pea soft mash",
-    season:["April","May","June"],
-    texture:"Soft mash",
-    ingredients:["white fish","potato","peas","olive oil"],
-    steps:"Poach or steam boneless white fish until opaque, check thoroughly for bones, flake finely. Mash with soft potato and peas."
-  },
-  {
-    name:"Yogurt, apple & cinnamon breakfast bowl",
-    season:["January","February","March","September","October","November","December"],
-    texture:"Smooth / spoonable",
-    ingredients:["yogurt (plain)","apple","cinnamon"],
-    steps:"Stew and mash apple until soft, cool completely, swirl through plain yogurt with a pinch of cinnamon. Skip if dairy hasn't been introduced yet or is also restricted."
-  },
-  {
-    name:"Oat & banana soft porridge",
-    season:MONTHS.slice(),
-    texture:"Soft mash",
-    ingredients:["oats","banana"],
-    steps:"Cook oats soft in water (or milk if tolerated) until porridge consistency. Mash ripe banana through once cooled. Naturally sweet, egg-free, available year-round."
-  }
-];
-
-/* ---------- HELPERS ---------- */
-function ingredientLabel(x){return x;}
-
-/* ---------- SEASON WHEEL (small SVG) ---------- */
-function drawWheel(activeMonthIdx){
-  const size=190, r=78, cx=size/2, cy=size/2;
-  let parts="";
-  for(let i=0;i<12;i++){
-    const startA = (i/12)*2*Math.PI - Math.PI/2;
-    const endA = ((i+1)/12)*2*Math.PI - Math.PI/2;
-    const x1=cx+r*Math.cos(startA), y1=cy+r*Math.sin(startA);
-    const x2=cx+r*Math.cos(endA), y2=cy+r*Math.sin(endA);
-    const isActive = i===activeMonthIdx;
-    parts += `<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 0,1 ${x2.toFixed(2)},${y2.toFixed(2)} Z"
-      fill="${isActive? '#e2924b':'rgba(255,255,255,0.08)'}" stroke="#1f3a2e" stroke-width="1"/>`;
-  }
-  document.getElementById('wheelPanel').innerHTML = `
-    <svg viewBox="0 0 ${size} ${size}" width="100%" height="100%">
-      ${parts}
-      <circle cx="${cx}" cy="${cy}" r="30" fill="#1f3a2e" stroke="#f2f6ee" stroke-width="1.5"/>
-      <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#f2f6ee" font-family="Fraunces, serif" font-size="13" font-weight="600">${MONTHS[activeMonthIdx].slice(0,3)}</text>
-    </svg>`;
+const f1=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:v<10?1:0});
+const r0=v=>Math.round(v).toLocaleString('bg-BG');
+const ctx=()=>{const g=groupOf(S.age),excl=new Set(S.excl);return {g,season:S.season||autoSeason(),pantry:new Set(S.pantry),excl,miss:S.miss,milk:excl.has('d')?0:(S.milk==null?g.milk:S.milk)}};
+function amt(id,g){
+  if(id=='egg'&&g>=22){const p=Math.round(g/55*4)/4,w=Math.floor(p),f=p-w;return (w||'')+(f==.25?'¼':f==.5?'½':f==.75?'¾':'')+(p>1?' яйца':' яйце')}
+  const v=g<15?Math.max(1,Math.round(g)):Math.round(g/5)*5;
+  return ING[id].name+' <b>'+v+(id=='milk'||id=='water'?' мл':' г')+'</b>';
 }
-
-/* ---------- TABS ---------- */
-function switchTab(tab){
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
-  document.getElementById('seasonalPanel').style.display = tab==='seasonal' ? 'block':'none';
-  document.getElementById('fridgePanel').style.display = tab==='fridge' ? 'block':'none';
+function mealHTML(m,i,c){
+  const s=SLOTS[i],when=`<div class="when"><div class="time">${s.t}</div><div class="slot">${s.n}</div></div>`;
+  if(!m)return `<article class="meal">${when}<div class="empty"><h3>Няма подходящо ястие</h3><p class="tip">Отбележете още продукти вкъщи или включете „1 липсваща съставка“.</p></div></article>`;
+  const n=nut(m.items,c.g.scale),tg=c.g.tg,tags=[];
+  if(m.inSeason)tags.push('<span class="tag">сезонно</span>');
+  const hl=HL.map(([k,th,l])=>[n[k]/tg[k]/th,l]).filter(a=>a[0]>=1).sort((a,b)=>b[0]-a[0]).slice(0,3);
+  if(hl.length)tags.push(`<span class="tag hl">богато на ${hl.map(a=>a[1]).join(', ')}</span>`);
+  if(m.missing.length)tags.push(`<span class="tag miss">купете: ${m.missing.map(id=>ING[id].name).join(', ')}</span>`);
+  const li=m.items.map(([id,g])=>`<li${m.missing.includes(id)?' class="no"':''}>${amt(id,g*c.g.scale)}</li>`).join('');
+  const tip=m.r.tip;
+  return `<article class="meal">${when}<div>
+    <div class="mt"><h3>${m.r.name}</h3><button class="swap" data-swap="${i}" aria-label="Друго ястие за ${s.n.toLowerCase()}">↻ Друго</button></div>
+    ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+    <ul class="ing">${li}</ul>
+    <p class="steps">${m.r.steps}</p>
+    ${tip?`<p class="tip">${tip}</p>`:''}
+    <p class="nut"><span><b>${r0(n.kcal)}</b> ккал</span><span>белт. ${f1(n.p)} г</span><span>мазн. ${f1(n.f)} г</span><span>въгл. ${f1(n.c)} г</span><span>фибри ${f1(n.fib)} г</span><span>желязо ${f1(n.fe)} мг</span><span>калций ${r0(n.ca)} мг</span></p>
+  </div></article>`;
 }
-
-/* ---------- SEASONAL TAB ---------- */
-let selectedMonthIdx = new Date().getMonth();
-
-function renderMonthRow(){
-  const row=document.getElementById('monthRow');
-  row.innerHTML='';
-  MONTHS.forEach((m,i)=>{
-    const chip=document.createElement('div');
-    chip.className='month-chip'+(i===selectedMonthIdx?' active':'');
-    chip.textContent=m.slice(0,3);
-    chip.onclick=()=>{selectedMonthIdx=i; renderSeasonal();};
-    row.appendChild(chip);
-  });
+function balHTML(d,c,title){
+  const T=dayTotals(d,c),g=c.g,tg=g.tg,E=T.kcal||1;
+  const pp=T.p*4/E*100,fp=T.f*9/E*100,cp=T.c*4/E*100;
+  const rows=ROWS.map(([k,l,u])=>{const v=T[k],t=tg[k],p=v/t*100,lim=k=='na';
+    const cls=lim?(p>100?'lo':p>80?'mid':'ok'):(p<50?'lo':p<100?'mid':'ok');
+    return `<span>${l}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100,p).toFixed(0)}%"></i></div><span class="val"><b>${f1(v)}</b> / ${f1(t)} ${u}${lim?' макс.':''}</span>`}).join('');
+  const notes=[];
+  if(T.fe<tg.fe*.7)notes.push('Желязото е под нормата: сменете ястие с леща, боб, телешко или яйца и добавете чушки, броколи, киви или мандарини за витамин C.');
+  if(T.vd<tg.vd*.6)notes.push('Витамин D от храната рядко стига – мазната риба помага, но обсъдете с педиатъра добавка.');
+  if(T.om3<tg.om3*.5)notes.push('Омега-3 идват основно от мазна риба – сьомга, пъстърва или скумрия 1–2 пъти седмично.');
+  if(T.na>tg.na)notes.push('Натрият е над лимита – намалете сиренето, кашкавала или хляба и не добавяйте сол.');
+  const dairy=d.filter(Boolean).reduce((s,m)=>s+m.items.filter(([id])=>id=='milk'||id=='yogurt').reduce((a,[,gr])=>a+gr*g.scale,0),c.milk);
+  if(S.age<48&&dairy>500)notes.push(`Мляко и кисело мляко за деня: около ${r0(dairy)} мл. Над 500 мл може да изтласка храните с желязо – намалете млякото за пиене.`);
+  return `<section class="bal"><div class="bhead"><div><h2>${title}</h2><p class="muted">Норми по EFSA за ${g.name}${c.milk?` · с ${c.milk} мл мляко за пиене`:''}</p></div>
+    <div class="kc"><b>${r0(T.kcal)}</b><span>ккал<br>ориентир ${g.kcal[0]}–${g.kcal[1]}</span></div></div>
+    <div class="split" role="img" aria-label="Енергия: белтъчини ${r0(pp)}%, мазнини ${r0(fp)}%, въглехидрати ${r0(cp)}%"><i style="width:${pp}%;background:var(--mt)"></i><i style="width:${fp}%;background:var(--or)"></i><i style="width:${cp}%;background:var(--wh)"></i></div>
+    <div class="legend"><span><i style="background:var(--mt)"></i>Белтъчини ${r0(pp)}%</span><span><i style="background:var(--or)"></i>Мазнини ${r0(fp)}% <small>(${g.fat[0]}–${g.fat[1]}%)</small></span><span><i style="background:var(--wh)"></i>Въглехидрати ${r0(cp)}% <small>(45–60%)</small></span></div>
+    <div class="rows">${rows}</div>
+    ${notes.length?`<ul class="notes">${notes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`;
 }
-
-function renderSeasonal(){
-  renderMonthRow();
-  drawWheel(selectedMonthIdx);
-  const month = MONTHS[selectedMonthIdx];
-  document.getElementById('produceLine').innerHTML = `<b>In season now:</b> ${SEASON[month].join(", ")}`;
-  const grid=document.getElementById('seasonalGrid');
-  grid.innerHTML='';
-  const matches = RECIPES.filter(r=>r.season.includes(month));
-  const list = matches.length ? matches : RECIPES.filter(r=>r.season.length===12);
-  list.forEach(r=>grid.appendChild(recipeCard(r)));
+const tipsHTML=c=>`<section class="tips"><h2>За ${c.g.name}</h2><ul>${TIPS[c.g.id].map(t=>`<li>${t}</li>`).join('')}</ul></section>`;
+const headHTML=(t,c)=>`<div class="head"><h2>${t}</h2><p class="muted">${SEA[c.season]} · порции за ${c.g.name} · тегло на сурови продукти</p></div>${TEX[c.g.id]?`<p class="tip" style="margin:0 0 8px">${TEX[c.g.id]}</p>`:''}`;
+function shopHTML(c){
+  const agg={};
+  week.flat().filter(Boolean).forEach(m=>m.items.forEach(([id,g])=>{if(!STAPLE.has(id))agg[id]=(agg[id]||0)+g*c.g.scale}));
+  if(c.milk)agg.milk=(agg.milk||0)+c.milk*7;
+  const q=(id,g)=>id=='egg'?Math.ceil(g/55)+' бр.':g>=1000?f1(g/1000)+(id=='milk'?' л':' кг'):Math.max(10,Math.round(g/10)*10)+(id=='milk'?' мл':' г');
+  const cols=Object.entries(CAT).map(([cat,cn])=>{const ids=Object.keys(agg).filter(id=>ING[id].cat==cat).sort((a,b)=>agg[b]-agg[a]);
+    return ids.length?`<div><h3>${cn}</h3><ul>${ids.map(id=>{const no=!c.pantry.has(id);return `<li${no?' class="no"':''}><span>${ING[id].name}${no?' · няма':''}</span><b>${q(id,agg[id])}</b></li>`}).join('')}</ul></div>`:''}).join('');
+  return `<section class="shop"><h2>Продукти за седмицата</h2><p class="muted">Общо количество в сурово тегло. „Няма“ – не е отбелязано вкъщи.</p><div class="cols">${cols}</div></section>`;
 }
-
-function recipeCard(r, missingList){
-  const el=document.createElement('div');
-  el.className='card';
-  const missingHtml = missingList && missingList.length
-    ? `<div class="missing">Missing: ${missingList.join(", ")}</div>`
-    : (missingList ? `<div class="full-match">✓ You have everything</div>` : "");
-  el.innerHTML = `
-    <h3>${r.name}</h3>
-    <div class="tagrow">
-      <span class="tag texture">${r.texture}</span>
-      ${r.season.length<12 ? `<span class="tag season">${r.season.map(s=>s.slice(0,3)).join("/")}</span>`:'<span class="tag season">Year-round</span>'}
-    </div>
-    <div class="ing"><b>Ingredients:</b> ${r.ingredients.join(", ")}</div>
-    ${missingHtml}
-    <details><summary>How to prepare</summary>${r.steps}</details>
-  `;
-  return el;
-}
-
-/* ---------- FRIDGE TAB ---------- */
-let haveSet = new Set();
-
-function renderFridgeGroups(){
-  const wrap=document.getElementById('fridgeGroups');
-  wrap.innerHTML='';
-  Object.entries(FRIDGE_GROUPS).forEach(([group, items])=>{
-    const col=document.createElement('div');
-    col.className='fg';
-    col.innerHTML=`<h4>${group}</h4>`;
-    items.forEach(item=>{
-      const chip=document.createElement('span');
-      chip.className='chip-check';
-      chip.textContent=item;
-      chip.onclick=()=>{
-        if(haveSet.has(item)){haveSet.delete(item); chip.classList.remove('on');}
-        else{haveSet.add(item); chip.classList.add('on');}
-        renderFridgeResults();
-      };
-      col.appendChild(chip);
-    });
-    wrap.appendChild(col);
-  });
-}
-
-function renderFridgeResults(){
-  const out=document.getElementById('fridgeResults');
-  if(haveSet.size===0){
-    out.innerHTML='<p class="empty-note">Select a few ingredients above to see matching meals.</p>';
-    return;
-  }
-  const scored = RECIPES.map(r=>{
-    const missing = r.ingredients.filter(i=>!haveSet.has(i));
-    return {r, missing, matchCount: r.ingredients.length-missing.length};
-  }).filter(x=>x.matchCount>0)
-    .sort((a,b)=> a.missing.length - b.missing.length || b.matchCount - a.matchCount);
-
-  if(scored.length===0){
-    out.innerHTML='<p class="empty-note">No overlap yet with the recipe list — try adding a vegetable or a grain.</p>';
-    return;
-  }
-  const full = scored.filter(x=>x.missing.length===0);
-  const partial = scored.filter(x=>x.missing.length>0 && x.missing.length<=2);
-
-  let html='';
-  if(full.length){
-    html += `<h3 style="margin-bottom:10px;">Ready to make now</h3><div class="grid" id="fullGrid"></div>`;
-  }
-  if(partial.length){
-    html += `<h3 style="margin:22px 0 10px 0;">Just missing a couple things</h3><div class="grid" id="partialGrid"></div>`;
-  }
-  out.innerHTML = html || '<p class="empty-note">Nothing close yet — add more ingredients.</p>';
-  if(full.length){
-    const g=document.getElementById('fullGrid');
-    full.forEach(x=>g.appendChild(recipeCard(x.r, [])));
-  }
-  if(partial.length){
-    const g=document.getElementById('partialGrid');
-    partial.forEach(x=>g.appendChild(recipeCard(x.r, x.missing)));
+function render(){
+  const c=ctx(),out=$('#out');
+  if(S.mode=='day'){
+    out.innerHTML=headHTML('Меню за днес',c)+day.map((m,i)=>mealHTML(m,i,c)).join('')+balHTML(day,c,'Балансът за деня')+tipsHTML(c);
+  }else{
+    const cnt={fish:0,leg:0,red:0,bird:0};
+    week.forEach(d=>[2,4].forEach(i=>{const m=d[i];if(m&&cnt[m.pt]!=null)cnt[m.pt]++}));
+    const cards=week.map((d,k)=>`<button class="day" data-day="${k}" aria-pressed="${k==sel}"><h3>${DN[k]}</h3><ol>${d.map((m,i)=>`<li><span>${SLOTS[i].t}</span> ${m?m.r.name:'—'}</li>`).join('')}</ol><span class="dk">${r0(dayTotals(d,c).kcal)} ккал</span></button>`).join('');
+    out.innerHTML=headHTML('Меню за седмицата',c)+`<div class="wstat"><span><b>${cnt.fish}</b> × риба <small>цел 2</small></span><span><b>${cnt.leg}</b> × бобови <small>цел 2–3</small></span><span><b>${cnt.red}</b> × червено месо <small>до 3</small></span><span><b>${cnt.bird}</b> × птиче</span></div><div class="week">${cards}</div>`
+      +`<h2 class="dayh">${DN[sel]}</h2>`+week[sel].map((m,i)=>mealHTML(m,i,c)).join('')+balHTML(week[sel],c,'Балансът за '+DN[sel].toLowerCase())+shopHTML(c)+tipsHTML(c);
   }
 }
-
-/* ---------- INIT ---------- */
-renderSeasonal();
-renderFridgeGroups();
-renderFridgeResults();
+function generate(){
+  const c=ctx();
+  if(S.mode=='day'){day=planDay(c,{hist:S.hist,wk:null});S.hist=S.hist.concat(day.filter(Boolean).map(m=>m.r.id)).slice(-25)}
+  else{week=planWeek(c,S.hist);sel=Math.min(sel,6);S.hist=week.flat().filter(Boolean).map(m=>m.r.id).slice(-25)}
+  if(!day)day=planDay(c,{hist:S.hist,wk:null});
+  if(!week&&S.mode=='week')week=planWeek(c,S.hist);
+  save();render();
+}
+function controls(){
+  const c=ctx(),y=Math.floor(S.age/12),mo=S.age%12;
+  $('#age').value=S.age;
+  $('#ageTxt').textContent=(y?y+' г.':'')+(y&&mo?' и ':'')+(mo?mo+' мес.':'');
+  $('#grpTxt').textContent='група '+c.g.name;
+  const auto=autoSeason();
+  $('#sea').innerHTML=Object.entries(SEA).map(([k,n])=>`<button data-s="${k}" aria-pressed="${k==c.season}">${n}${k==auto?' <small>· сега</small>':''}</button>`).join('');
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.mode));
+  $('#miss').checked=S.miss;
+  $('#milk').value=c.milk;
+  $('#milk').disabled=c.excl.has('d');
+  pantry();
+}
+function pantry(){
+  const c=ctx(),q=$('#q').value.trim().toLowerCase();
+  const h=Object.entries(CAT).map(([cat,cn])=>{const list=Object.values(ING).filter(x=>x.cat==cat&&(!q||x.name.toLowerCase().includes(q)));
+    return list.length?`<div class="grp"><h3>${cn}</h3><div class="items">${list.map(x=>{const s=inSea(x,c.season);return `<label${s?' class="ins" title="сезонно сега"':''}><input type="checkbox" data-p="${x.id}"${S.pantry.includes(x.id)?' checked':''}>${x.name}</label>`}).join('')}</div></div>`:''}).join('');
+  $('#groups').innerHTML=h||'<p class="muted">Няма такъв продукт.</p>';
+  $('#excl').innerHTML=EXCL.map(([k,n])=>`<label><input type="checkbox" data-x="${k}"${S.excl.includes(k)?' checked':''}>${n}</label>`).join('');
+  $('#pc').textContent=S.pantry.length;
+}
+$('#age').addEventListener('input',e=>{const old=groupOf(S.age).id;S.age=+e.target.value;if(groupOf(S.age).id!=old)S.milk=null;save();controls();render()});
+$('#sea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.season=b.dataset.s==autoSeason()?null:b.dataset.s;controls();generate()});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m==S.mode)return;S.mode=b.dataset.m;controls();if(S.mode=='week'&&!week)generate();else{save();render()}});
+$('#gen').addEventListener('click',generate);
+$('#q').addEventListener('input',pantry);
+$('#groups').addEventListener('change',e=>{const id=e.target.dataset.p;if(!id)return;S.pantry=e.target.checked?[...new Set([...S.pantry,id])]:S.pantry.filter(x=>x!=id);$('#pc').textContent=S.pantry.length;week=null;generate()});
+$('#excl').addEventListener('change',e=>{const k=e.target.dataset.x;if(!k)return;S.excl=e.target.checked?[...new Set([...S.excl,k])]:S.excl.filter(x=>x!=k);week=null;controls();generate()});
+$('#miss').addEventListener('change',e=>{S.miss=e.target.checked;week=null;generate()});
+$('#milk').addEventListener('input',e=>{const v=Math.max(0,Math.min(800,+e.target.value||0));S.milk=v;save();render()});
+$('#selSea').addEventListener('click',()=>{const s=ctx().season;S.pantry=[...new Set([...S.pantry,...Object.values(ING).filter(x=>inSea(x,s)).map(x=>x.id)])];week=null;pantry();generate()});
+$('#selAll').addEventListener('click',()=>{S.pantry=Object.values(ING).filter(x=>x.cat).map(x=>x.id);week=null;pantry();generate()});
+$('#selNone').addEventListener('click',()=>{S.pantry=[];week=null;pantry();generate()});
+$('#out').addEventListener('click',e=>{
+  const sw=e.target.closest('[data-swap]'),dy=e.target.closest('[data-day]');
+  if(sw){const i=+sw.dataset.swap,d=S.mode=='day'?day:week[sel],c=ctx(),cur=d[i];const nx=pick(i,d,c,{hist:S.hist,wk:null},cur&&cur.r.id);if(nx){d[i]=nx;S.hist=S.hist.concat(nx.r.id).slice(-25);save()}render()}
+  else if(dy){sel=+dy.dataset.day;render();const h=$('.dayh');if(h)h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+});
+controls();generate();
+}
 </script>
 </body>
 </html>
